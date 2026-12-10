@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cerámicas Mirador del Cielo</title>
+<meta name="claude:search" content="Sitio web de la experiencia de pintar cerámica en Mirador del Cielo, café en Río de Oro, Cesar. Muestra qué incluye la actividad, un catálogo de 28 piezas en seis categorías con sus precios y cómo visitarlos de lunes a sábado. Estilo de cielo azul con nubes y piezas blancas flotando, como un taller de cerámica en el cielo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap">
+<style>
+/* VOICE: alegre, cercano, aireado; invita a crear sin presión.
+   IDEA: un estante de cerámica flotando en el cielo, las piezas blancas paradas sobre nubes.
+   PICTURE: héroe con sol, nubes en capas y cinco piezas reales sobre una nube-estante.
+   COLOUR and TYPE: azul cielo dominante, nubes blancas, sol amarillo y rojo del logo como acentos; Montserrat como la carta impresa, Caveat para la mano que pinta.
+   LAYOUT: bandas a todo el ancho, contenido hasta 1240px; héroe texto + escena, catálogo por categorías con filtros y visor. */
+:root{color-scheme:light dark;
+--sky1:light-dark(#1C78BC,#0B2342);--sky2:light-dark(#5BB3EC,#163E6B);--sky3:light-dark(#BFE6FF,#21507F);
+--bg:light-dark(#F3FAFF,#0C1C33);--card:light-dark(#FFFFFF,#13294A);--soft:light-dark(#E4F3FD,#1A3559);
+--ink:light-dark(#0D2B40,#EAF4FC);--muted:light-dark(#3D5A6E,#B3C9DB);--line:light-dark(#D3E7F5,#24446B);
+--sun:#F8C945;--orange:#EE7A2F;--red:#E83222;--lima:#95B90C;--leaf:#054A2B;--blue:#0E5A8A;
+--cloud:light-dark(#FFFFFF,#2B4E78);--chip:light-dark(#0E5A8A,#F8C945);--chipink:light-dark(#FFFFFF,#0C1C33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,'Segoe UI',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(32px,4.4vw,48px)}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(48px,7vw,96px)}
+.hand{font-family:Caveat,cursive;font-weight:600}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 55%,var(--sky3) 100%);padding-top:env(safe-area-inset-top)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;position:relative;z-index:3;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img:first-child{width:42px}
+.brand img:last-child{width:150px;filter:drop-shadow(0 2px 4px rgba(8,40,70,.35))}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
+.nav ul a:hover{background:rgba(255,255,255,.18)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;position:relative;z-index:2;padding-bottom:40px}
+.kicker{font-size:30px;color:var(--sun);transform:rotate(-3deg);display:inline-block;margin-bottom:8px}
+.hero h1{font-size:clamp(38px,5.4vw,60px);text-shadow:0 2px 14px rgba(8,40,70,.25)}
+.lede{font-size:18px;margin-top:18px;max-width:30em;font-weight:500}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.sol{background:var(--sun);color:#0D2B40;box-shadow:0 6px 0 #C99A1C}
+.btn.sol:hover{transform:translateY(-2px)}
+.btn.aire{background:rgba(255,255,255,.18);color:#fff;border:2px solid rgba(255,255,255,.7)}
+.scene{position:relative;height:clamp(340px,40vw,500px)}
+.sun{position:absolute;right:8%;top:4%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#FFE38A 0 45%,var(--sun) 46% 100%);box-shadow:0 0 0 18px rgba(248,201,69,.25),0 0 0 40px rgba(248,201,69,.12)}
+.cl{position:absolute;border-radius:999px;background:var(--cloud)}
+.cl::before,.cl::after{content:"";position:absolute;border-radius:50%;background:inherit}
+.shelf{left:2%;right:2%;bottom:6%;height:70px;box-shadow:0 18px 30px rgba(8,40,70,.18)}
+.shelf::before{width:34%;height:120px;left:10%;top:-56px}
+.shelf::after{width:30%;height:100px;right:14%;top:-44px}
+.puff{opacity:.9}
+.pieces{position:absolute;left:4%;right:4%;bottom:calc(6% + 40px);display:flex;align-items:flex-end;justify-content:space-between;gap:2%}
+.pieces img{width:19%;filter:drop-shadow(0 12px 12px rgba(8,40,70,.4));animation:flota 6s ease-in-out infinite}
+.pieces img:nth-child(2){width:22%;animation-delay:-1.5s}.pieces img:nth-child(3){width:24%;animation-delay:-3s}.pieces img:nth-child(4){animation-delay:-4.5s}.pieces img:nth-child(5){width:17%;animation-delay:-2s}
+@keyframes flota{50%{transform:translateY(-10px)}}
+.dots{position:absolute;left:6%;top:10%;display:flex;gap:10px}
+.dots i{width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 8px rgba(8,40,70,.25)}
+.horizon{position:relative;height:90px;margin-top:-40px;z-index:2}
+.horizon .cl{background:var(--bg)}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.scene{height:330px}.sun{width:84px;height:84px}}
+@media(max-width:600px){.nav ul{display:none}.lede{font-size:17px}}
+</style>
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <nav class="nav" aria-label="Principal">
+      <a class="brand" href="#inicio"><img src="img/logo.webp" alt=""><img src="img/nombre-blanco.webp" alt="Mirador del Cielo"></a>
+      <ul>
+        <li><a href="#experiencia">La experiencia</a></li>
+        <li><a href="#piezas">Piezas y precios</a></li>
+        <li><a href="#visita">Visítanos</a></li>
+      </ul>
+    </nav>
+    <div class="hgrid">
+      <div>
+        <span class="kicker hand">Cerámicas para pintar</span>
+        <h1>¡Crea, pinta y disfruta en Mirador del Cielo!</h1>
+        <p class="lede">Personaliza tu propia pieza de cerámica y llévate una creación única hecha por ti.</p>
+        <div class="ctas">
+          <a class="btn sol" href="#piezas">Elige tu pieza</a>
+          <a class="btn aire" href="#experiencia">Qué incluye</a>
+        </div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="dots"><i style="background:var(--sun)"></i><i style="background:var(--orange)"></i><i style="background:var(--red)"></i><i style="background:#9DD7FF"></i><i style="background:var(--lima)"></i></div>
+        <div class="cl puff" style="width:140px;height:40px;left:30%;top:18%"></div>
+        <div class="cl puff" style="width:90px;height:28px;right:30%;top:36%;opacity:.7"></div>
+        <div class="cl shelf"></div>
+        <div class="pieces">
+          <img src="img/c53.webp" alt=""><img src="img/c63.webp" alt=""><img src="img/c112.webp" alt=""><img src="img/c17.webp" alt=""><img src="img/c87.webp" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="horizon" aria-hidden="true">
+    <div class="cl" style="left:-5%;width:40%;height:110px;top:30px"></div>
+    <div class="cl" style="left:25%;width:35%;height:90px;top:48px"></div>
+    <div class="cl" style="right:-6%;width:46%;height:120px;top:24px"></div>
+    <div class="cl" style="left:0;right:0;height:60px;top:60px;border-radius:0"></div>
+  </div>
+</header>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px;counter-reset:s}
+.step{background:var(--card);border-radius:28px;padding:22px 20px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px rgba(14,90,138,.10)}
+.step .art{height:150px;border-radius:20px;background:var(--soft);display:grid;place-items:center;position:relative;overflow:hidden}
+.step .art img{max-height:130px;width:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+.step h3{font-size:20px}
+.step p{color:var(--muted)}
+.n{font-size:28px;color:var(--orange);line-height:1}
+.pal{display:flex;gap:8px}.pal i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.tools{font-size:52px}
+.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.85) 50%,transparent 65%);transform:translateX(-100%);animation:brillo 3.5s ease-in-out infinite}
+@keyframes brillo{60%,100%{transform:translateX(100%)}}
+.nota{margin-top:28px;font-size:18px;font-weight:600;max-width:44em}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experiencia">
+  <div class="wrap">
+    <span class="hand" style="font-size:28px;color:var(--orange)">De blanco a tuyo</span>
+    <h2>Todo lo que necesitas ya está aquí arriba</h2>
+    <div class="steps">
+      <article class="step">
+        <div class="art tono" style="--t:#3E9BDB"><img src="img/c37.webp" alt="Osito de cerámica blanca sin pintar"></div>
+        <span class="n hand">1</span>
+        <h3>Una pieza de cerámica</h3>
+        <p>Eliges la que más te guste entre los diseños disponibles.</p>
+      </article>
+      <article class="step">
+        <div class="art"><div class="pal" aria-label="5 colores"><i style="background:var(--sun)"></i><i style="background:var(--orange)"></i><i style="background:var(--red)"></i><i style="background:#5BB3EC"></i><i style="background:var(--lima)"></i></div></div>
+        <span class="n hand">2</span>
+        <h3>5 colores de pintura</h3>
+        <p>Cinco colores diferentes para darle tu estilo.</p>
+      </article>
+      <article class="step">
+        <div class="art"><svg width="120" height="110" viewBox="0 0 120 110" aria-label="Pinceles"><g stroke="#0D2B40" stroke-width="3" stroke-linecap="round"><path d="M30 100 L62 20" fill="none"/><path d="M58 100 L74 16" fill="none"/><path d="M86 100 L84 18" fill="none"/></g><path d="M62 20 q4 -14 -2 -16 q-8 4 -6 14z" fill="#E83222"/><path d="M74 16 q6 -12 0 -15 q-8 3 -6 13z" fill="#F8C945"/><path d="M84 18 q8 -10 3 -15 q-9 1 -9 13z" fill="#95B90C"/></svg></div>
+        <span class="n hand">3</span>
+        <h3>Pinceles y materiales</h3>
+        <p>Todo lo necesario para realizar la actividad.</p>
+      </article>
+      <article class="step">
+        <div class="art shine tono" style="--t:#E9792E"><img src="img/c63.webp" alt="Florero de cerámica con acabado brillante"></div>
+        <span class="n hand">4</span>
+        <h3>Barniz para sellarla</h3>
+        <p>Al terminar, tu pieza queda con un acabado brillante y especial.</p>
+      </article>
+    </div>
+    <p class="nota">No necesitas experiencia, solo ganas de crear, relajarte y disfrutar de un momento diferente.</p>
+  </div>
+</section>
+
+<style>
+.cat-band{background:linear-gradient(180deg,var(--bg),var(--soft) 30%,var(--soft))}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:28px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--chip);color:var(--chipink);border-color:var(--chip)}
+.grupo{margin-top:40px}
+.ghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px dashed var(--line);padding-bottom:12px}
+.ghead h3{font-size:clamp(22px,2.6vw,28px)}
+.precio{font-weight:800;font-size:24px;white-space:nowrap;background:var(--sun);color:#0D2B40;padding:4px 16px;border-radius:999px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-top:20px}
+.pz{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:24px;padding:14px 14px 16px;box-shadow:0 8px 24px rgba(14,90,138,.10);transition:transform .25s}
+.pz:hover{transform:translateY(-6px) rotate(-1deg)}
+.pz:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.pz .ph,.vimg,.step .art.tono{background:radial-gradient(ellipse 60% 14% at 50% 92%,rgba(0,0,0,.22),transparent 70%),radial-gradient(circle at 30% 20%,rgba(255,255,255,.35),transparent 45%),linear-gradient(160deg,color-mix(in srgb,var(--t,#3E9BDB) 72%,#fff),var(--t,#3E9BDB) 75%)}
+.pz .ph{aspect-ratio:1;width:100%;border-radius:18px;padding:12px;overflow:hidden;position:relative}
+.pz img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
+.pz b{font-size:16px}
+.pz span{font-size:14px;color:var(--muted)}
+.disp{margin-top:32px;color:var(--muted);font-weight:600}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pz{padding:10px 10px 12px;border-radius:20px}}
+</style>
+<section class="band cat-band" id="piezas">
+  <div class="wrap">
+    <span class="hand" style="font-size:28px;color:var(--orange)">28 piezas esperando color</span>
+    <h2>Elige tu pieza</h2>
+    <p style="margin-top:12px;max-width:40em;font-size:17px">Cada precio incluye la pieza, los 5 colores, los pinceles y el barniz. Toca una pieza para verla más grande.</p>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+    <div id="catalogo"></div>
+    <p class="disp">Los diseños de las piezas de cerámica están sujetos a disponibilidad.</p>
+  </div>
+</section>
+
+<style>
+.visor{border:0;padding:0;background:transparent;max-width:min(920px,94vw);width:100%;color:var(--ink)}
+.visor::backdrop{background:rgba(8,30,55,.7);backdrop-filter:blur(4px)}
+.vbox{background:var(--card);border-radius:30px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);overflow:hidden}
+.vimg{display:grid;place-items:center;padding:28px;min-height:360px}
+.vimg img{max-height:58vh;object-fit:contain;filter:drop-shadow(0 16px 16px rgba(0,0,0,.35))}
+.vtxt{padding:32px 28px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.vtxt h3{font-size:32px}
+.vtxt ul{margin:0;padding-left:20px;color:var(--muted)}
+.vnav{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.ib{min-width:48px;min-height:48px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 16px Montserrat,sans-serif;cursor:pointer;padding:0 16px}
+.cerrar{position:absolute;top:12px;right:12px;background:var(--card)}
+@media(max-width:700px){.vbox{grid-template-columns:minmax(0,1fr)}.vimg{min-height:0;padding:20px}.vimg img{max-height:40vh}.vtxt{padding:22px 20px}.vtxt h3{font-size:26px}}
+</style>
+<dialog class="visor" id="visor" aria-labelledby="vnombre">
+  <div class="vbox" style="position:relative">
+    <div class="vimg"><img id="vimg" src="" alt=""></div>
+    <div class="vtxt">
+      <span class="hand" id="vcat" style="font-size:24px;color:var(--orange)"></span>
+      <h3 id="vnombre"></h3>
+      <span class="precio" id="vprecio" style="align-self:flex-start"></span>
+      <ul><li>Pieza de cerámica para pintar</li><li>5 colores de pintura</li><li>Pinceles y materiales</li><li>Barniz con acabado brillante</li></ul>
+      <div class="vnav"><button class="ib" id="vprev" type="button" aria-label="Pieza anterior">←</button><button class="ib" id="vnext" type="button" aria-label="Pieza siguiente">→</button></div>
+    </div>
+    <button class="ib cerrar" id="vcerrar" type="button" aria-label="Cerrar">✕</button>
+  </div>
+</dialog>
+
+<style>
+.visita{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.vc{background:var(--card);border-radius:26px;padding:26px 22px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 30px rgba(14,90,138,.10)}
+.vc .big{font-size:26px;font-weight:800;line-height:1.1}
+.vc p{color:var(--muted)}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:6px}
+@media(max-width:820px){.visita{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="visita">
+  <div class="wrap">
+    <span class="hand" style="font-size:28px;color:var(--orange)">Ten en cuenta</span>
+    <h2>Sube, elige y pinta</h2>
+    <div class="visita">
+      <div class="vc">
+        <div class="ico" style="background:var(--sun)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0D2B40" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+        <span class="big">De lunes a sábado</span>
+        <p>La actividad está disponible toda la semana, menos los domingos.</p>
+      </div>
+      <div class="vc">
+        <div class="ico" style="background:#9DD7FF"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0D2B40" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg></div>
+        <span class="big">Sin reserva</span>
+        <p>Llega a Mirador del Cielo, elige tu pieza allá y empieza a pintar.</p>
+      </div>
+      <div class="vc">
+        <div class="ico" style="background:var(--lima)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0D2B40" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <span class="big">Río de Oro, Cesar</span>
+        <p>Los diseños están sujetos a disponibilidad el día de tu visita.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cierre{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg) 0,var(--sky2) 150px,var(--sky1) 70%);color:#fff;text-align:center;padding-top:120px}
+.cierre .cl{background:var(--bg)}
+.cierre h2{font-size:clamp(34px,5vw,56px);text-shadow:0 2px 14px rgba(8,40,70,.25)}
+.cierre p{font-size:18px;font-weight:500;max-width:34em;margin:16px auto 0}
+.ig{display:inline-flex;align-items:center;gap:10px;margin-top:26px}
+.firma{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:56px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.firma img{width:96px}
+.firma small{font-size:14px;opacity:.9}
+</style>
+<footer class="cierre">
+  <div class="cl" style="left:-6%;width:45%;height:120px;top:-50px" aria-hidden="true"></div>
+  <div class="cl" style="right:-8%;width:50%;height:130px;top:-60px" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="hand" style="font-size:30px;color:var(--sun)">Tu pieza baja contigo</span>
+    <h2>Compártela y etiquétanos</h2>
+    <p>No olvides compartir tu experiencia en redes sociales. Encuéntranos en Instagram como @miradordelcielordo.</p>
+    <a class="btn sol ig" href="https://instagram.com/miradordelcielordo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@miradordelcielordo</a>
+    <div class="firma">
+      <img src="img/logo.webp" alt="Logo Mirador del Cielo">
+      <img src="img/nombre-blanco.webp" alt="Mirador del Cielo" style="width:220px">
+      <small>Mirador del Cielo, un lugar para crear momentos especiales.</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const CATS=[
+ {id:'peque',t:'#3E9BDB',nombre:'Pequeñas infantiles y Virgen de Fátima',corto:'Pequeñas',precio:15000,p:[[11,'Vaquita peluda'],[17,'Leoncito'],[22,'Gorila'],[27,'Osos en familia'],[32,'Virgen de Fátima'],[37,'Osito'],[42,'Oso tejido'],[47,'Elefante tejido'],[53,'Ranita'],[58,'Gatito']]},
+ {id:'macetas',t:'#6E9A12',nombre:'Macetas, Virgen de Guadalupe y Milagrosa',corto:'Macetas y vírgenes',precio:20000,p:[[73,'Virgen de Guadalupe'],[78,'Virgen Milagrosa'],[86,'Maceta elefante'],[87,'Maceta tortuga'],[94,'Maceta rinoceronte'],[99,'Maceta osito']]},
+ {id:'floreros',t:'#E9792E',nombre:'Floreros',corto:'Floreros',precio:22000,p:[[63,'Florero de flores'],[68,'Florero de hojas']]},
+ {id:'navidad',t:'#C8321F',nombre:'Casitas de dulces y candelabros navideños',corto:'Navideñas',precio:25000,p:[[112,'Casita de dulces'],[104,'Candelabro navideño']]},
+ {id:'medianas',t:'#E0A112',nombre:'Medianas',corto:'Medianas',precio:30000,p:[[117,'Muñeco de gorra'],[122,'Duende con maceta']]},
+ {id:'grandes',t:'#0E5A8A',nombre:'Alcancías y grandes',corto:'Grandes',precio:35000,p:[[127,'Oso con maceta'],[133,'Perrito'],[138,'Gatita con moño'],[143,'Gato'],[148,'Oso de juguete'],[156,'Estrella navideña']]}
+];
+const fmt=n=>'$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const ALL=[];CATS.forEach(c=>c.p.forEach(([id,n])=>ALL.push({id,n,c})));
+let filtro='todas';
+const chips=document.getElementById('chips'),cat=document.getElementById('catalogo');
+function pintarChips(){
+  const opts=[{id:'todas',t:'Todas · '+ALL.length}].concat(CATS.map(c=>({id:c.id,t:c.corto+' · '+fmt(c.precio)})));
+  chips.innerHTML=opts.map(o=>`<button class="chip" type="button" data-f="${o.id}" aria-pressed="${o.id===filtro}">${o.t}</button>`).join('');
+}
+function pintarCatalogo(){
+  const cs=filtro==='todas'?CATS:CATS.filter(c=>c.id===filtro);
+  cat.innerHTML=cs.map(c=>`<div class="grupo"><div class="ghead"><h3>${c.nombre}</h3><span class="precio">${fmt(c.precio)}</span></div><div class="grid">${c.p.map(([id,n])=>`<button class="pz" type="button" data-id="${id}"><div class="ph" style="--t:${c.t}"><img src="img/c${id}.webp" alt="${n} de cerámica para pintar" loading="lazy"></div><b>${n}</b><span>${fmt(c.precio)}</span></button>`).join('')}</div></div>`).join('');
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filtro=b.dataset.f;pintarChips();pintarCatalogo();try{localStorage.setItem('mdc-filtro',filtro)}catch(_){}});
+try{const f=localStorage.getItem('mdc-filtro');if(f&&(f==='todas'||CATS.some(c=>c.id===f)))filtro=f}catch(_){}
+pintarChips();pintarCatalogo();
+
+const visor=document.getElementById('visor');let idx=0;
+function mostrar(i){idx=(i+ALL.length)%ALL.length;const it=ALL[idx];
+  const im=document.getElementById('vimg');im.src='img/c'+it.id+'.webp';im.alt=it.n+' de cerámica para pintar';
+  document.getElementById('vnombre').textContent=it.n;document.getElementById('vcat').textContent=it.c.nombre;document.getElementById('vprecio').textContent=fmt(it.c.precio);document.querySelector('.vimg').style.setProperty('--t',it.c.t);}
+cat.addEventListener('click',e=>{const b=e.target.closest('.pz');if(!b)return;mostrar(ALL.findIndex(x=>x.id==b.dataset.id));if(visor.showModal)visor.showModal();else visor.setAttribute('open','')});
+document.getElementById('vprev').onclick=()=>mostrar(idx-1);
+document.getElementById('vnext').onclick=()=>mostrar(idx+1);
+document.getElementById('vcerrar').onclick=()=>visor.close();
+visor.addEventListener('click',e=>{if(e.target===visor)visor.close()});
+visor.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')mostrar(idx-1);if(e.key==='ArrowRight')mostrar(idx+1)});
+}
+</script>
+</body>
+</html>
