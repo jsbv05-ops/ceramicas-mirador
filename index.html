@@ -102,7 +102,7 @@ button,a{-webkit-tap-highlight-color:transparent}
         <div class="cl puff" style="width:90px;height:28px;right:30%;top:36%;opacity:.7"></div>
         <div class="cl shelf"></div>
         <div class="pieces">
-          <img src="img/c53.webp" alt=""><img src="img/c63.webp" alt=""><img src="img/c112.webp" alt=""><img src="img/c17.webp" alt=""><img src="img/c87.webp" alt="">
+          <img src="img/c53.webp?v=3" alt=""><img src="img/c63.webp?v=3" alt=""><img src="img/c112.webp?v=3" alt=""><img src="img/c17.webp?v=3" alt=""><img src="img/c87.webp?v=3" alt="">
         </div>
       </div>
     </div>
@@ -137,7 +137,7 @@ button,a{-webkit-tap-highlight-color:transparent}
     <h2>Todo lo que necesitas ya está aquí arriba</h2>
     <div class="steps">
       <article class="step">
-        <div class="art tono" style="--t:#3E9BDB"><img src="img/c37.webp" alt="Osito de cerámica blanca sin pintar"></div>
+        <div class="art tono" style="--t:#3E9BDB"><img src="img/c37.webp?v=3" alt="Osito de cerámica blanca sin pintar"></div>
         <span class="n hand">1</span>
         <h3>Una pieza de cerámica</h3>
         <p>Eliges la que más te guste entre los diseños disponibles.</p>
@@ -155,7 +155,7 @@ button,a{-webkit-tap-highlight-color:transparent}
         <p>Todo lo necesario para realizar la actividad.</p>
       </article>
       <article class="step">
-        <div class="art shine tono" style="--t:#E9792E"><img src="img/c63.webp" alt="Florero de cerámica con acabado brillante"></div>
+        <div class="art shine tono" style="--t:#E9792E"><img src="img/c63.webp?v=3" alt="Florero de cerámica con acabado brillante"></div>
         <span class="n hand">4</span>
         <h3>Barniz para sellarla</h3>
         <p>Al terminar, tu pieza queda con un acabado brillante y especial.</p>
@@ -304,7 +304,7 @@ function pintarChips(){
 }
 function pintarCatalogo(){
   const cs=filtro==='todas'?CATS:CATS.filter(c=>c.id===filtro);
-  cat.innerHTML=cs.map(c=>`<div class="grupo"><div class="ghead"><h3>${c.nombre}</h3><span class="precio">${fmt(c.precio)}</span></div><div class="grid">${c.p.map(([id,n])=>`<button class="pz" type="button" data-id="${id}"><div class="ph" style="--t:${c.t}"><img src="img/c${id}.webp" alt="${n} de cerámica para pintar" loading="lazy"></div><b>${n}</b><span>${fmt(c.precio)}</span></button>`).join('')}</div></div>`).join('');
+  cat.innerHTML=cs.map(c=>`<div class="grupo"><div class="ghead"><h3>${c.nombre}</h3><span class="precio">${fmt(c.precio)}</span></div><div class="grid">${c.p.map(([id,n])=>`<button class="pz" type="button" data-id="${id}"><div class="ph" style="--t:${c.t}"><img src="img/c${id}.webp?v=3" alt="${n} de cerámica para pintar" loading="lazy"></div><b>${n}</b><span>${fmt(c.precio)}</span></button>`).join('')}</div></div>`).join('');
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filtro=b.dataset.f;pintarChips();pintarCatalogo();try{localStorage.setItem('mdc-filtro',filtro)}catch(_){}});
 try{const f=localStorage.getItem('mdc-filtro');if(f&&(f==='todas'||CATS.some(c=>c.id===f)))filtro=f}catch(_){}
@@ -312,7 +312,7 @@ pintarChips();pintarCatalogo();
 
 const visor=document.getElementById('visor');let idx=0;
 function mostrar(i){idx=(i+ALL.length)%ALL.length;const it=ALL[idx];
-  const im=document.getElementById('vimg');im.src='img/c'+it.id+'.webp';im.alt=it.n+' de cerámica para pintar';
+  const im=document.getElementById('vimg');im.src='img/c'+it.id+'.webp?v=3';im.alt=it.n+' de cerámica para pintar';
   document.getElementById('vnombre').textContent=it.n;document.getElementById('vcat').textContent=it.c.nombre;document.getElementById('vprecio').textContent=fmt(it.c.precio);document.querySelector('.vimg').style.setProperty('--t',it.c.t);}
 cat.addEventListener('click',e=>{const b=e.target.closest('.pz');if(!b)return;mostrar(ALL.findIndex(x=>x.id==b.dataset.id));if(visor.showModal)visor.showModal();else visor.setAttribute('open','')});
 document.getElementById('vprev').onclick=()=>mostrar(idx-1);
