@@ -72,11 +72,6 @@ button,a{-webkit-tap-highlight-color:transparent}
   <div class="wrap">
     <nav class="nav" aria-label="Principal">
       <a class="marca" href="#inicio"><img src="img/logo.webp" alt=""><img src="img/nombre-blanco.webp" alt="Mirador del Cielo"></a>
-      <ul>
-        <li><a href="#experiencia">Paso a paso</a></li>
-        <li><a href="#piezas">Piezas y precios</a></li>
-        <li><a href="#visita">Visítanos</a></li>
-      </ul>
     </nav>
     <h1>¡Crea, pinta y disfruta en Mirador del Cielo!</h1>
     <p class="lede">Personaliza tu propia pieza de cerámica y llévate una creación única hecha por ti.</p>
@@ -161,9 +156,10 @@ button,a{-webkit-tap-highlight-color:transparent}
 .pz b{font-size:16px}
 .pz span{font-size:14px;color:var(--muted)}
 .pz .ph{position:relative}
-.stock{position:absolute;top:8px;left:8px;font:700 12px Montserrat,sans-serif;padding:4px 10px;border-radius:999px;background:#E7F6D5;color:#2F5D07;box-shadow:0 2px 6px rgba(0,0,0,.12)}
-.stock.ult{background:#FFF1CC;color:#7A4B00}
-.stock.ago{background:#E9EDF1;color:#4A5865}
+.stock{font-size:13px;font-weight:700;color:#3E7A0C}
+.stock.ult{color:#B26A00}
+.sello{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.sello i{font-style:normal;font:800 18px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(40,52,64,.82);padding:8px 18px;border-radius:999px;transform:rotate(-8deg)}
 .pz.agotada img{opacity:.45;filter:grayscale(1)}
 .pz.agotada b{color:var(--muted)}
 .vstock{font-weight:700;font-size:15px}
@@ -288,7 +284,7 @@ function pintarChips(){
 }
 function pintarCatalogo(){
   const cs=filtro==='todas'?CATS:CATS.filter(c=>c.id===filtro);
-  cat.innerHTML=cs.map(c=>`<div class="grupo"><div class="ghead"><h3>${c.nombre}</h3><span class="precio">${fmt(c.precio)}</span></div><div class="grid">${c.p.map(([id,n])=>`<button class="pz${(STOCK[id]??0)===0?' agotada':''}" type="button" data-id="${id}"><div class="ph" style="--t:${c.t}"><span class="stock ${disp(id)[0]}">${disp(id)[1]}</span><img src="img/c${id}.webp?v=4" alt="${n} de cerámica para pintar" loading="lazy"></div><b>${n}</b><span>${fmt(c.precio)}</span></button>`).join('')}</div></div>`).join('');
+  cat.innerHTML=cs.map(c=>`<div class="grupo"><div class="ghead"><h3>${c.nombre}</h3><span class="precio">${fmt(c.precio)}</span></div><div class="grid">${c.p.map(([id,n])=>`<button class="pz${(STOCK[id]??0)===0?' agotada':''}" type="button" data-id="${id}"><div class="ph" style="--t:${c.t}">${(STOCK[id]??0)===0?'<span class="sello"><i>Agotada</i></span>':''}<img src="img/c${id}.webp?v=4" alt="${n} de cerámica para pintar" loading="lazy"></div><b>${n}</b><span class="stock ${disp(id)[0]}">${disp(id)[1]}</span><span>${fmt(c.precio)}</span></button>`).join('')}</div></div>`).join('');
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filtro=b.dataset.f;pintarChips();pintarCatalogo();try{localStorage.setItem('mdc-filtro',filtro)}catch(_){}});
 try{const f=localStorage.getItem('mdc-filtro');if(f&&(f==='todas'||CATS.some(c=>c.id===f)))filtro=f}catch(_){}
