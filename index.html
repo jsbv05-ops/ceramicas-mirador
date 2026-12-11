@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cerámicas Mirador del Cielo</title>
-<meta name="claude:search" content="Sitio web de la experiencia de pintar cerámica en Mirador del Cielo, café en Río de Oro, Cesar. Muestra qué incluye la actividad, un catálogo de 28 piezas en seis categorías con sus precios y cómo visitarlos de lunes a sábado. Fondo de cielo real con nubes, logo grande centrado y piezas blancas flotando, como un taller de cerámica en el cielo.">
+<meta name="claude:search" content="Sitio web de la experiencia de pintar cerámica en Mirador del Cielo, café en Río de Oro, Cesar. Muestra qué incluye la actividad, un catálogo de 28 piezas con unidades disponibles en seis categorías con sus precios y cómo visitarlos de lunes a sábado. Fondo de cielo real con nubes, logo grande centrado y piezas blancas flotando, como un taller de cerámica en el cielo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap">
 <style>
@@ -160,6 +160,13 @@ button,a{-webkit-tap-highlight-color:transparent}
 .pz:hover img{transform:scale(1.05)}
 .pz b{font-size:16px}
 .pz span{font-size:14px;color:var(--muted)}
+.pz .ph{position:relative}
+.stock{position:absolute;top:8px;left:8px;font:700 12px Montserrat,sans-serif;padding:4px 10px;border-radius:999px;background:#E7F6D5;color:#2F5D07;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.stock.ult{background:#FFF1CC;color:#7A4B00}
+.stock.ago{background:#E9EDF1;color:#4A5865}
+.pz.agotada img{opacity:.45;filter:grayscale(1)}
+.pz.agotada b{color:var(--muted)}
+.vstock{font-weight:700;font-size:15px}
 .disp{margin-top:32px;color:var(--muted);font-weight:600}
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pz{padding:10px 10px 12px;border-radius:20px}}
 </style>
@@ -195,6 +202,7 @@ button,a{-webkit-tap-highlight-color:transparent}
       <span class="hand" id="vcat" style="font-size:24px;color:var(--orange)"></span>
       <h3 id="vnombre"></h3>
       <span class="precio" id="vprecio" style="align-self:flex-start"></span>
+      <span class="vstock" id="vstock"></span>
       <ul><li>Pieza de cerámica para pintar</li><li>5 colores de pintura</li><li>Pinceles y materiales</li><li>Barniz con acabado brillante</li></ul>
       <div class="vnav"><button class="ib" id="vprev" type="button" aria-label="Pieza anterior">←</button><button class="ib" id="vnext" type="button" aria-label="Pieza siguiente">→</button></div>
     </div>
@@ -267,6 +275,9 @@ const CATS=[
  {id:'medianas',t:'#E0A112',nombre:'Medianas',corto:'Medianas',precio:30000,p:[[117,'Mario Pirata'],[122,'Duende con maceta']]},
  {id:'grandes',t:'#0E5A8A',nombre:'Grandes y alcancías',corto:'Grandes',precio:35000,p:[[127,'Capibara con maceta'],[133,'Snoopy'],[138,'Hello Kitty'],[143,'Garfield'],[148,'Oso de juguete'],[156,'Estrella navideña']]}
 ];
+/* Unidades disponibles por pieza (id de la foto: unidades). Actualizado: 10 dic 2026 */
+const STOCK={11:2,17:1,22:1,27:2,32:3,37:2,42:3,47:1,53:2,58:2,73:5,78:2,86:2,87:1,94:2,99:1,63:0,68:2,112:2,104:2,117:2,122:2,127:2,133:1,138:1,143:1,148:1,156:1};
+const disp=id=>{const u=STOCK[id]??0;return u===0?['ago','Agotada']:u===1?['ult','Última unidad']:['',u+' disponibles']};
 const fmt=n=>'$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const ALL=[];CATS.forEach(c=>c.p.forEach(([id,n])=>ALL.push({id,n,c})));
 let filtro='todas';
@@ -277,7 +288,7 @@ function pintarChips(){
 }
 function pintarCatalogo(){
   const cs=filtro==='todas'?CATS:CATS.filter(c=>c.id===filtro);
-  cat.innerHTML=cs.map(c=>`<div class="grupo"><div class="ghead"><h3>${c.nombre}</h3><span class="precio">${fmt(c.precio)}</span></div><div class="grid">${c.p.map(([id,n])=>`<button class="pz" type="button" data-id="${id}"><div class="ph" style="--t:${c.t}"><img src="img/c${id}.webp?v=4" alt="${n} de cerámica para pintar" loading="lazy"></div><b>${n}</b><span>${fmt(c.precio)}</span></button>`).join('')}</div></div>`).join('');
+  cat.innerHTML=cs.map(c=>`<div class="grupo"><div class="ghead"><h3>${c.nombre}</h3><span class="precio">${fmt(c.precio)}</span></div><div class="grid">${c.p.map(([id,n])=>`<button class="pz${(STOCK[id]??0)===0?' agotada':''}" type="button" data-id="${id}"><div class="ph" style="--t:${c.t}"><span class="stock ${disp(id)[0]}">${disp(id)[1]}</span><img src="img/c${id}.webp?v=4" alt="${n} de cerámica para pintar" loading="lazy"></div><b>${n}</b><span>${fmt(c.precio)}</span></button>`).join('')}</div></div>`).join('');
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filtro=b.dataset.f;pintarChips();pintarCatalogo();try{localStorage.setItem('mdc-filtro',filtro)}catch(_){}});
 try{const f=localStorage.getItem('mdc-filtro');if(f&&(f==='todas'||CATS.some(c=>c.id===f)))filtro=f}catch(_){}
@@ -286,7 +297,7 @@ pintarChips();pintarCatalogo();
 const visor=document.getElementById('visor');let idx=0;
 function mostrar(i){idx=(i+ALL.length)%ALL.length;const it=ALL[idx];
   const im=document.getElementById('vimg');im.src='img/c'+it.id+'.webp?v=4';im.alt=it.n+' de cerámica para pintar';
-  document.getElementById('vnombre').textContent=it.n;document.getElementById('vcat').textContent=it.c.nombre;document.getElementById('vprecio').textContent=fmt(it.c.precio);document.querySelector('.vimg').style.setProperty('--t',it.c.t);}
+  document.getElementById('vnombre').textContent=it.n;document.getElementById('vcat').textContent=it.c.nombre;document.getElementById('vprecio').textContent=fmt(it.c.precio);document.getElementById('vstock').textContent=disp(it.id)[1];document.querySelector('.vimg').style.setProperty('--t',it.c.t);}
 cat.addEventListener('click',e=>{const b=e.target.closest('.pz');if(!b)return;mostrar(ALL.findIndex(x=>x.id==b.dataset.id));if(visor.showModal)visor.showModal();else visor.setAttribute('open','')});
 document.getElementById('vprev').onclick=()=>mostrar(idx-1);
 document.getElementById('vnext').onclick=()=>mostrar(idx+1);
