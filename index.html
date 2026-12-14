@@ -270,8 +270,8 @@ const CATS=[
  {id:'medianas',t:'#E0A112',nombre:'Medianas',corto:'Medianas',precio:30000,p:[[117,'Mario Pirata'],[122,'Duende con maceta']]},
  {id:'grandes',t:'#0E5A8A',nombre:'Grandes y alcancías',corto:'Grandes',precio:35000,p:[[127,'Capibara con maceta'],[133,'Snoopy'],[138,'Hello Kitty'],[143,'Garfield'],[148,'Oso de juguete'],[156,'Estrella navideña']]}
 ];
-/* Unidades disponibles por pieza (id de la foto: unidades). Actualizado: 10 dic 2026 */
-const STOCK={11:2,17:1,22:1,27:2,32:3,37:2,42:3,47:1,53:2,58:2,73:5,78:2,86:2,87:1,94:2,99:1,63:0,68:2,112:2,104:2,117:2,122:2,127:2,133:1,138:1,143:1,148:1,156:1};
+/* Unidades disponibles por pieza (id de la foto: unidades). Actualizado: 14 dic 2026 */
+const STOCK={11:0,17:0,22:0,27:0,32:2,37:1,42:3,47:1,53:2,58:2,73:5,78:2,86:2,87:1,94:2,99:1,63:0,68:2,112:2,104:2,117:2,122:2,127:2,133:0,138:1,143:0,148:1,156:1};
 const disp=id=>{const u=STOCK[id]??0;return u===0?['ago','Agotada']:u===1?['ult','Última unidad']:['',u+' disponibles']};
 const fmt=n=>'$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const ALL=[];CATS.forEach(c=>c.p.forEach(([id,n])=>ALL.push({id,n,c})));
