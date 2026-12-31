@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cerámicas Mirador del Cielo</title>
-<meta name="claude:search" content="Sitio web de la experiencia de pintar cerámica en Mirador del Cielo, café en Río de Oro, Cesar. Muestra qué incluye la actividad, un catálogo de 28 piezas con unidades disponibles en seis categorías con sus precios y cómo visitarlos de lunes a sábado. Fondo de cielo real con nubes, logo grande centrado y piezas blancas flotando, como un taller de cerámica en el cielo.">
+<meta name="claude:search" content="Sitio web de la experiencia de pintar cerámica en Mirador del Cielo, café en Río de Oro, Cesar. Muestra qué incluye la actividad, un catálogo de 36 piezas con unidades disponibles en siete categorías con sus precios y cómo visitarlos de lunes a sábado. Fondo de cielo real con nubes, logo grande centrado y piezas blancas flotando, como un taller de cerámica en el cielo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap">
 <style>
@@ -168,7 +168,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 </style>
 <section class="band cat-band" id="piezas">
   <div class="wrap"><div class="panel">
-    <span style="font-size:17px;font-weight:700;color:var(--orange)">28 piezas esperando color</span>
+    <span style="font-size:17px;font-weight:700;color:var(--orange)">36 piezas esperando color</span>
     <h2>Elige tu pieza</h2>
     <p style="margin-top:12px;max-width:40em;font-size:17px">Cada precio incluye la pieza, los 5 colores, los pinceles y el barniz. Toca una pieza para verla más grande.</p>
     <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
@@ -264,26 +264,30 @@ button,a{-webkit-tap-highlight-color:transparent}
 {
 const CATS=[
  {id:'peque',t:'#3E9BDB',nombre:'Pequeñas infantiles y Virgen de Fátima',corto:'Pequeñas',precio:15000,p:[[11,'Vaquita peluda'],[17,'Erizo'],[22,'Gorila'],[27,'Osos en familia'],[32,'Virgen de Fátima'],[37,'Osito'],[42,'Capibara tejido'],[47,'Elefante tejido'],[53,'Ranita'],[58,'Ardilla']]},
- {id:'macetas',t:'#6E9A12',nombre:'Macetas, Virgen de Guadalupe y Milagrosa',corto:'Macetas y vírgenes',precio:20000,p:[[73,'Virgen de Guadalupe'],[78,'Virgen Milagrosa'],[86,'Maceta elefante'],[87,'Maceta tortuga'],[94,'Maceta rinoceronte'],[99,'Maceta osito']]},
- {id:'floreros',t:'#E9792E',nombre:'Floreros',corto:'Floreros',precio:22000,p:[[63,'Florero de rostro'],[68,'Florero de hojas']]},
+ {id:'macetas',t:'#6E9A12',nombre:'Macetas, Virgen de Guadalupe y Milagrosa',corto:'Macetas y vírgenes',precio:20000,p:[[73,'Virgen de Guadalupe'],[78,'Virgen Milagrosa'],[86,'Maceta elefante'],[87,'Maceta tortuga'],[94,'Maceta rinoceronte'],[99,'Maceta osito'],[166,'Maceta oso'],[167,'Maceta cerdito']]},
+ {id:'floreros',t:'#E9792E',nombre:'Floreros',corto:'Floreros',precio:22000,p:[[63,'Florero de rostro'],[68,'Florero de hojas'],[162,'Florero de hadas'],[163,'Florero tejido']]},
+ {id:'colgar',t:'#B05FA8',nombre:'Para colgar en pared',corto:'Para colgar',precio:15000,desde:true,p:[[164,'Osos enamorados',15000],[165,'Mariposa',20000]]},
  {id:'navidad',t:'#C8321F',nombre:'Casitas de dulces y candelabros navideños',corto:'Navideñas',precio:25000,p:[[112,'Casita de dulces'],[104,'Candelabro navideño']]},
  {id:'medianas',t:'#E0A112',nombre:'Medianas',corto:'Medianas',precio:30000,p:[[117,'Mario Pirata'],[122,'Duende con maceta']]},
- {id:'grandes',t:'#0E5A8A',nombre:'Grandes y alcancías',corto:'Grandes',precio:35000,p:[[127,'Capibara con maceta'],[133,'Snoopy'],[138,'Hello Kitty'],[143,'Garfield'],[148,'Oso de juguete'],[156,'Estrella navideña']]}
+ {id:'grandes',t:'#0E5A8A',nombre:'Grandes y alcancías',corto:'Grandes',precio:35000,p:[[127,'Capibara con maceta'],[133,'Snoopy'],[138,'Hello Kitty'],[143,'Garfield'],[148,'Oso de juguete'],[156,'Estrella navideña'],[160,'Odie'],[161,'Gohan']]}
 ];
-/* Unidades disponibles por pieza (id de la foto: unidades). Actualizado: 14 dic 2026 */
+/* Unidades disponibles por pieza (id de la foto: unidades). Actualizado: 30 dic 2026 */
 const STOCK={11:0,17:0,22:2,27:0,32:4,37:0,42:0,47:0,53:2,58:0,73:5,78:4,86:1,87:2,94:2,99:0,63:0,68:0,112:0,104:2,117:2,122:2,127:1,133:0,138:1,143:0,148:1,156:1};
-const disp=id=>{const u=STOCK[id]??0;return u===0?['ago','Agotada']:u===1?['ult','Última unidad']:['',u+' disponibles']};
+const disp=id=>{if(!(id in STOCK))return['','Disponible'];const u=STOCK[id];return u===0?['ago','Agotada']:u===1?['ult','Última unidad']:['',u+' disponibles']};
+const agot=id=>(id in STOCK)&&STOCK[id]===0;
+const pr=(c,it)=>it[2]||c.precio;
+const cprecio=c=>(c.desde?'Desde ':'')+fmt(c.precio);
 const fmt=n=>'$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-const ALL=[];CATS.forEach(c=>c.p.forEach(([id,n])=>ALL.push({id,n,c})));
+const ALL=[];CATS.forEach(c=>c.p.forEach(it=>ALL.push({id:it[0],n:it[1],c,pre:pr(c,it)})));
 let filtro='todas';
 const chips=document.getElementById('chips'),cat=document.getElementById('catalogo');
 function pintarChips(){
-  const opts=[{id:'todas',t:'Todas · '+ALL.length}].concat(CATS.map(c=>({id:c.id,t:c.corto+' · '+fmt(c.precio)})));
+  const opts=[{id:'todas',t:'Todas · '+ALL.length}].concat(CATS.map(c=>({id:c.id,t:c.corto+' · '+cprecio(c)})));
   chips.innerHTML=opts.map(o=>`<button class="chip" type="button" data-f="${o.id}" aria-pressed="${o.id===filtro}">${o.t}</button>`).join('');
 }
 function pintarCatalogo(){
   const cs=filtro==='todas'?CATS:CATS.filter(c=>c.id===filtro);
-  cat.innerHTML=cs.map(c=>`<div class="grupo"><div class="ghead"><h3>${c.nombre}</h3><span class="precio">${fmt(c.precio)}</span></div><div class="grid">${c.p.map(([id,n])=>`<button class="pz${(STOCK[id]??0)===0?' agotada':''}" type="button" data-id="${id}"><div class="ph" style="--t:${c.t}">${(STOCK[id]??0)===0?'<span class="sello"><i>Agotada</i></span>':''}<img src="img/c${id}.webp?v=4" alt="${n} de cerámica para pintar" loading="lazy"></div><b>${n}</b><span class="stock ${disp(id)[0]}">${disp(id)[1]}</span><span>${fmt(c.precio)}</span></button>`).join('')}</div></div>`).join('');
+  cat.innerHTML=cs.map(c=>`<div class="grupo"><div class="ghead"><h3>${c.nombre}</h3><span class="precio">${cprecio(c)}</span></div><div class="grid">${c.p.map(it=>{const [id,n]=it;return `<button class="pz${agot(id)?' agotada':''}" type="button" data-id="${id}"><div class="ph" style="--t:${c.t}">${agot(id)?'<span class="sello"><i>Agotada</i></span>':''}<img src="img/c${id}.webp?v=${id>=160?6:4}" alt="${n} de cerámica para pintar" loading="lazy"></div><b>${n}</b><span class="stock ${disp(id)[0]}">${disp(id)[1]}</span><span>${fmt(pr(c,it))}</span></button>`}).join('')}</div></div>`).join('');
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filtro=b.dataset.f;pintarChips();pintarCatalogo();try{localStorage.setItem('mdc-filtro',filtro)}catch(_){}});
 try{const f=localStorage.getItem('mdc-filtro');if(f&&(f==='todas'||CATS.some(c=>c.id===f)))filtro=f}catch(_){}
@@ -291,8 +295,8 @@ pintarChips();pintarCatalogo();
 
 const visor=document.getElementById('visor');let idx=0;
 function mostrar(i){idx=(i+ALL.length)%ALL.length;const it=ALL[idx];
-  const im=document.getElementById('vimg');im.src='img/c'+it.id+'.webp?v=4';im.alt=it.n+' de cerámica para pintar';
-  document.getElementById('vnombre').textContent=it.n;document.getElementById('vcat').textContent=it.c.nombre;document.getElementById('vprecio').textContent=fmt(it.c.precio);document.getElementById('vstock').textContent=disp(it.id)[1];document.querySelector('.vimg').style.setProperty('--t',it.c.t);}
+  const im=document.getElementById('vimg');im.src='img/c'+it.id+'.webp?v='+(it.id>=160?6:4);im.alt=it.n+' de cerámica para pintar';
+  document.getElementById('vnombre').textContent=it.n;document.getElementById('vcat').textContent=it.c.nombre;document.getElementById('vprecio').textContent=fmt(it.pre);document.getElementById('vstock').textContent=disp(it.id)[1];document.querySelector('.vimg').style.setProperty('--t',it.c.t);}
 cat.addEventListener('click',e=>{const b=e.target.closest('.pz');if(!b)return;mostrar(ALL.findIndex(x=>x.id==b.dataset.id));if(visor.showModal)visor.showModal();else visor.setAttribute('open','')});
 document.getElementById('vprev').onclick=()=>mostrar(idx-1);
 document.getElementById('vnext').onclick=()=>mostrar(idx+1);
